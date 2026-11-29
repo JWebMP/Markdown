@@ -29,8 +29,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<J>
-{
+public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<J> {
     /**
      * Whether to use dark mode for diagrams.
      */
@@ -69,8 +68,7 @@ public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<
     /**
      * Creates default Mermaid options.
      */
-    public MermaidOptions()
-    {
+    public MermaidOptions() {
         // Default constructor
     }
 
@@ -79,42 +77,35 @@ public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<
      *
      * @return the Angular object literal expression
      */
-    public String toAngularExpression()
-    {
+    public String toAngularExpression() {
         StringBuilder sb = new StringBuilder("{");
         boolean first = true;
 
-        if (darkMode != null)
-        {
+        if (darkMode != null) {
             sb.append("darkMode: ").append(darkMode);
             first = false;
         }
-        if (theme != null)
-        {
+        if (theme != null) {
             if (!first) sb.append(", ");
             sb.append("theme: '").append(theme).append("'");
             first = false;
         }
-        if (look != null)
-        {
+        if (look != null) {
             if (!first) sb.append(", ");
             sb.append("look: '").append(look).append("'");
             first = false;
         }
-        if (fontFamily != null)
-        {
+        if (fontFamily != null) {
             if (!first) sb.append(", ");
             sb.append("fontFamily: '").append(fontFamily).append("'");
             first = false;
         }
-        if (startOnLoad != null)
-        {
+        if (startOnLoad != null) {
             if (!first) sb.append(", ");
             sb.append("startOnLoad: ").append(startOnLoad);
             first = false;
         }
-        if (logLevel != null)
-        {
+        if (logLevel != null) {
             if (!first) sb.append(", ");
             sb.append("logLevel: ").append(logLevel);
         }
@@ -123,4 +114,3 @@ public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<
         return sb.toString();
     }
 }
-

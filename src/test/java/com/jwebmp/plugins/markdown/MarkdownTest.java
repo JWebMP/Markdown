@@ -7,25 +7,21 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests for the NGX Markdown plugin components.
  */
-public class MarkdownTest
-{
+public class MarkdownTest {
     @Test
-    void testDefaultConstruction()
-    {
+    void testDefaultConstruction() {
         Markdown<?> md = new Markdown<>();
         assertNotNull(md);
     }
 
     @Test
-    void testConstructionWithContent()
-    {
+    void testConstructionWithContent() {
         Markdown<?> md = new Markdown<>("# Hello World");
         assertEquals("# Hello World", md.getMarkdownContent());
     }
 
     @Test
-    void testFromSource()
-    {
+    void testFromSource() {
         Markdown<?> md = Markdown.fromSource("/assets/readme.md");
         assertEquals("/assets/readme.md", md.getSrc());
         assertNull(md.getData());
@@ -33,8 +29,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testFromData()
-    {
+    void testFromData() {
         Markdown<?> md = Markdown.fromData("myMarkdownVar");
         assertEquals("myMarkdownVar", md.getData());
         assertNull(md.getSrc());
@@ -42,8 +37,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testFullFactory()
-    {
+    void testFullFactory() {
         Markdown<?> md = Markdown.full("# Test");
         assertEquals("# Test", md.getMarkdownContent());
         assertTrue(md.getLineNumbers());
@@ -54,8 +48,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testLineNumbers()
-    {
+    void testLineNumbers() {
         Markdown<?> md = new Markdown<>();
         md.setLineNumbers(true);
         md.setStart(5);
@@ -64,8 +57,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testLineHighlight()
-    {
+    void testLineHighlight() {
         Markdown<?> md = new Markdown<>();
         md.setLineHighlight(true);
         md.setLine("6, 10-16");
@@ -76,8 +68,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testCommandLine()
-    {
+    void testCommandLine() {
         Markdown<?> md = new Markdown<>();
         md.setCommandLine(true);
         md.setUser("chris");
@@ -90,8 +81,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testCommandLinePrompt()
-    {
+    void testCommandLinePrompt() {
         Markdown<?> md = new Markdown<>();
         md.setCommandLine(true);
         md.setPrompt("PS C:\\Users\\Chris>");
@@ -101,16 +91,14 @@ public class MarkdownTest
     }
 
     @Test
-    void testEmoji()
-    {
+    void testEmoji() {
         Markdown<?> md = new Markdown<>("I :heart: ngx-markdown");
         md.setEmoji(true);
         assertTrue(md.getEmoji());
     }
 
     @Test
-    void testKatex()
-    {
+    void testKatex() {
         Markdown<?> md = new Markdown<>("$$E = mc^2$$");
         md.setKatex(true);
         KatexOptions<?> opts = new KatexOptions<>();
@@ -126,8 +114,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testKatexOptionsExpression()
-    {
+    void testKatexOptionsExpression() {
         KatexOptions<?> opts = new KatexOptions<>();
         opts.setDisplayMode(true);
         opts.setThrowOnError(false);
@@ -137,8 +124,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testMermaid()
-    {
+    void testMermaid() {
         Markdown<?> md = new Markdown<>("```mermaid\ngraph TD; A-->B;\n```");
         md.setMermaid(true);
         MermaidOptions<?> opts = new MermaidOptions<>();
@@ -151,8 +137,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testMermaidOptionsExpression()
-    {
+    void testMermaidOptionsExpression() {
         MermaidOptions<?> opts = new MermaidOptions<>();
         opts.setDarkMode(true);
         opts.setTheme("dark");
@@ -164,24 +149,21 @@ public class MarkdownTest
     }
 
     @Test
-    void testClipboard()
-    {
+    void testClipboard() {
         Markdown<?> md = Markdown.fromSource("/assets/code.md");
         md.setClipboard(true);
         assertTrue(md.getClipboard());
     }
 
     @Test
-    void testDisableSanitizer()
-    {
+    void testDisableSanitizer() {
         Markdown<?> md = new Markdown<>("# Test");
         md.setDisableSanitizer(true);
         assertTrue(md.getDisableSanitizer());
     }
 
     @Test
-    void testInline()
-    {
+    void testInline() {
         Markdown<?> md = new Markdown<>();
         md.setData("markdownVar");
         md.setInline(true);
@@ -189,8 +171,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testCommandLineOptionsFactory()
-    {
+    void testCommandLineOptionsFactory() {
         CommandLineOptions<?> unix = CommandLineOptions.unix("chris", "remotehost");
         assertEquals("chris", unix.getUser());
         assertEquals("remotehost", unix.getHost());
@@ -200,8 +181,7 @@ public class MarkdownTest
     }
 
     @Test
-    void testMarkdownOptions()
-    {
+    void testMarkdownOptions() {
         MarkdownOptions<?> opts = new MarkdownOptions<>();
         opts.setEmoji(true);
         opts.setKatex(true);
@@ -217,4 +197,3 @@ public class MarkdownTest
         assertFalse(opts.getDisableSanitizer());
     }
 }
-

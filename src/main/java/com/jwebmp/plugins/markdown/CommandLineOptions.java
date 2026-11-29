@@ -30,8 +30,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScriptPart<J>
-{
+public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScriptPart<J> {
     /**
      * The user name displayed in the command prompt.
      * Results in {@code $} for regular users and {@code #} for root.
@@ -63,8 +62,7 @@ public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScr
     /**
      * Creates default command line options.
      */
-    public CommandLineOptions()
-    {
+    public CommandLineOptions() {
         // Default constructor
     }
 
@@ -75,8 +73,7 @@ public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScr
      * @param host the host name
      * @return configured options
      */
-    public static CommandLineOptions<?> unix(String user, String host)
-    {
+    public static CommandLineOptions<?> unix(String user, String host) {
         CommandLineOptions<?> opts = new CommandLineOptions<>();
         opts.setUser(user);
         opts.setHost(host);
@@ -89,11 +86,9 @@ public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScr
      * @param prompt the full prompt string
      * @return configured options
      */
-    public static CommandLineOptions<?> withPrompt(String prompt)
-    {
+    public static CommandLineOptions<?> withPrompt(String prompt) {
         CommandLineOptions<?> opts = new CommandLineOptions<>();
         opts.setPrompt(prompt);
         return opts;
     }
 }
-

@@ -15,8 +15,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class MarkdownOptions<J extends MarkdownOptions<J>> extends JavaScriptPart<J>
-{
+public class MarkdownOptions<J extends MarkdownOptions<J>> extends JavaScriptPart<J> {
     /**
      * Whether to enable emoji shortname conversion.
      */
@@ -50,9 +49,7 @@ public class MarkdownOptions<J extends MarkdownOptions<J>> extends JavaScriptPar
     /**
      * Creates default markdown options.
      */
-    public MarkdownOptions()
-    {
+    public MarkdownOptions() {
         // Default constructor
     }
 }
-

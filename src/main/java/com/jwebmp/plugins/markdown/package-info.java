@@ -29,4 +29,3 @@
  * @see <a href="https://jfcere.github.io/ngx-markdown">ngx-markdown Demo</a>
  */
 package com.jwebmp.plugins.markdown;
-

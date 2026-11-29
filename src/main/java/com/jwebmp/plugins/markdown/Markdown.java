@@ -65,13 +65,14 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @Getter
 @Setter
-@ComponentInformation(name = "NGX Markdown",
-        description = "Markdown rendering component with Prism syntax highlighting, Mermaid diagrams, KaTeX math, emoji, and clipboard support",
+@ComponentInformation(
+        name = "NGX Markdown",
+        description =
+                "Markdown rendering component with Prism syntax highlighting, Mermaid diagrams, KaTeX math, emoji, and clipboard support",
         url = "https://github.com/jfcere/ngx-markdown")
 @NgImportReference(value = "MarkdownComponent", reference = "ngx-markdown")
 @NgImportModule("MarkdownComponent")
-public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INgComponent<J> {
     private static final AtomicInteger FIELD_COUNTER = new AtomicInteger(0);
 
     // ── Content sources ──
@@ -204,8 +205,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
     /**
      * Creates an empty markdown component.
      */
-    public Markdown()
-    {
+    public Markdown() {
         setTag("markdown");
     }
 
@@ -214,8 +214,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      *
      * @param markdownContent the raw markdown text
      */
-    public Markdown(@NotNull String markdownContent)
-    {
+    public Markdown(@NotNull String markdownContent) {
         this();
         this.markdownContent = markdownContent;
     }
@@ -226,8 +225,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      * @param src the URL path to the markdown file
      * @return a configured Markdown component
      */
-    public static Markdown<?> fromSource(@NotNull String src)
-    {
+    public static Markdown<?> fromSource(@NotNull String src) {
         Markdown<?> md = new Markdown<>();
         md.setSrc(src);
         return md;
@@ -239,8 +237,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      * @param dataExpression the Angular expression for the data binding
      * @return a configured Markdown component
      */
-    public static Markdown<?> fromData(@NotNull String dataExpression)
-    {
+    public static Markdown<?> fromData(@NotNull String dataExpression) {
         Markdown<?> md = new Markdown<>();
         md.setData(dataExpression);
         return md;
@@ -253,8 +250,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      * @param markdownContent the raw markdown text
      * @return a fully-featured Markdown component
      */
-    public static Markdown<?> full(@NotNull String markdownContent)
-    {
+    public static Markdown<?> full(@NotNull String markdownContent) {
         Markdown<?> md = new Markdown<>(markdownContent);
         md.setLineNumbers(true);
         md.setMermaid(true);
@@ -265,117 +261,93 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             // Content sources
-            if (data != null)
-            {
+            if (data != null) {
                 addAttribute("[data]", data);
             }
-            if (src != null)
-            {
+            if (src != null) {
                 addAttribute("[src]", "'" + src + "'");
             }
-            if (inline != null && inline)
-            {
+            if (inline != null && inline) {
                 addAttribute("[inline]", "true");
             }
 
             // Prism line numbers
-            if (lineNumbers != null && lineNumbers)
-            {
+            if (lineNumbers != null && lineNumbers) {
                 addAttribute("lineNumbers", "");
-                if (start != null)
-                {
+                if (start != null) {
                     addAttribute("[start]", String.valueOf(start));
                 }
             }
 
             // Prism line highlight
-            if (lineHighlight != null && lineHighlight)
-            {
+            if (lineHighlight != null && lineHighlight) {
                 addAttribute("lineHighlight", "");
-                if (line != null)
-                {
+                if (line != null) {
                     addAttribute("[line]", "'" + line + "'");
                 }
-                if (lineOffset != null)
-                {
+                if (lineOffset != null) {
                     addAttribute("[lineOffset]", String.valueOf(lineOffset));
                 }
             }
 
             // Command line
-            if (commandLine != null && commandLine)
-            {
+            if (commandLine != null && commandLine) {
                 addAttribute("commandLine", "");
-                if (user != null)
-                {
+                if (user != null) {
                     addAttribute("[user]", "'" + user + "'");
                 }
-                if (host != null)
-                {
+                if (host != null) {
                     addAttribute("[host]", "'" + host + "'");
                 }
-                if (prompt != null)
-                {
+                if (prompt != null) {
                     addAttribute("[prompt]", "'" + escapeForAngularAttribute(prompt) + "'");
                 }
-                if (output != null)
-                {
+                if (output != null) {
                     addAttribute("[output]", "'" + output + "'");
                 }
-                if (filterOutput != null)
-                {
+                if (filterOutput != null) {
                     addAttribute("[filterOutput]", "'" + filterOutput + "'");
                 }
             }
 
             // Emoji
-            if (emoji != null && emoji)
-            {
+            if (emoji != null && emoji) {
                 addAttribute("emoji", "");
             }
 
             // KaTeX
-            if (katex != null && katex)
-            {
+            if (katex != null && katex) {
                 addAttribute("katex", "");
-                if (katexOptions != null)
-                {
+                if (katexOptions != null) {
                     addAttribute("[katexOptions]", katexOptions.toAngularExpression());
                 }
             }
 
             // Mermaid
-            if (mermaid != null && mermaid)
-            {
+            if (mermaid != null && mermaid) {
                 addAttribute("mermaid", "");
-                if (mermaidOptions != null)
-                {
+                if (mermaidOptions != null) {
                     addAttribute("[mermaidOptions]", mermaidOptions.toAngularExpression());
                 }
             }
 
             // Clipboard
-            if (clipboard != null && clipboard)
-            {
+            if (clipboard != null && clipboard) {
                 addAttribute("clipboard", "");
             }
 
             // Sanitization
-            if (disableSanitizer != null && disableSanitizer)
-            {
+            if (disableSanitizer != null && disableSanitizer) {
                 addAttribute("[disableSanitizer]", "true");
             }
 
             // Static content — bind via [data] to a generated TypeScript field.
             // Transclusion (inner text) is NOT used because Angular's template parser
             // chokes on unescaped { } and < > characters that appear in code samples.
-            if (markdownContent != null && data == null && src == null)
-            {
+            if (markdownContent != null && data == null && src == null) {
                 String fieldName = "mdContent_" + FIELD_COUNTER.getAndIncrement();
                 String escaped = escapeForTypeScriptString(markdownContent);
                 addConfiguration(AnnotationUtils.getNgField(fieldName + " = `" + escaped + "`;", false, true));
@@ -392,15 +364,11 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      * @param input the raw string
      * @return the escaped string safe for use inside TS backticks
      */
-    private String escapeForTypeScriptString(String input)
-    {
-        if (input == null)
-        {
+    private String escapeForTypeScriptString(String input) {
+        if (input == null) {
             return "";
         }
-        return input.replace("\\", "\\\\")
-                    .replace("`", "\\`")
-                    .replace("${", "\\${");
+        return input.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${");
     }
 
     /**
@@ -409,15 +377,10 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
      * @param input the raw string to escape
      * @return the escaped string
      */
-    private String escapeForAngularAttribute(String input)
-    {
-        if (input == null)
-        {
+    private String escapeForAngularAttribute(String input) {
+        if (input == null) {
             return "";
         }
-        return input.replace("\\", "\\\\")
-                    .replace("'", "\\'");
+        return input.replace("\\", "\\\\").replace("'", "\\'");
     }
 }
-
-

@@ -36,13 +36,13 @@ import jakarta.validation.constraints.NotNull;
 @PluginInformation(
         pluginName = "NGX Markdown",
         pluginUniqueName = "ngx-markdown",
-        pluginDescription = "Angular markdown component/directive/pipe with Prism.js syntax highlighting, " +
-                "Mermaid diagrams, KaTeX math rendering, emoji support, and clipboard copy. " +
-                "Built on the ngx-markdown library by jfcere.",
+        pluginDescription = "Angular markdown component/directive/pipe with Prism.js syntax highlighting, "
+                + "Mermaid diagrams, KaTeX math rendering, emoji support, and clipboard copy. "
+                + "Built on the ngx-markdown library by jfcere.",
         pluginVersion = "19.0.0",
         pluginCategories = "markdown, syntax highlighting, diagrams, mermaid, katex, emoji",
-        pluginSubtitle = "Full-featured Markdown rendering for Angular with syntax highlighting, " +
-                "diagrams, math expressions, and emoji — integrated into JWebMP.",
+        pluginSubtitle = "Full-featured Markdown rendering for Angular with syntax highlighting, "
+                + "diagrams, math expressions, and emoji — integrated into JWebMP.",
         pluginGitUrl = "https://github.com/JWebMP/Plugins/Markdown",
         pluginWikiUrl = "https://github.com/JWebMP/Plugins/Markdown/wiki",
         pluginOriginalHomepage = "https://github.com/jfcere/ngx-markdown",
@@ -53,8 +53,7 @@ import jakarta.validation.constraints.NotNull;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "ngx-markdown",
         pluginModuleName = "com.jwebmp.plugins.markdown",
-        pluginStatus = PluginStatus.DevelopmentStarted
-)
+        pluginStatus = PluginStatus.DevelopmentStarted)
 
 // Core dependencies
 // NOTE: ngx-markdown 21.x declares a peer dependency of marked@^17.0.0. Using an open
@@ -70,9 +69,11 @@ import jakarta.validation.constraints.NotNull;
 @TsDevDependency(value = "@types/prismjs", version = ">=1.26.0")
 
 // PrismJS theme CSS — solarized light as default
-//@NgStyleSheet(value = "node_modules/prismjs/themes/prism-solarizedlight.css", name = "PrismJS Theme")
+// @NgStyleSheet(value = "node_modules/prismjs/themes/prism-solarizedlight.css", name = "PrismJS Theme")
 // PrismJS line-numbers plugin CSS
-@NgStyleSheet(value = "node_modules/prismjs/plugins/line-numbers/prism-line-numbers.css", name = "PrismJS Line Numbers CSS")
+@NgStyleSheet(
+        value = "node_modules/prismjs/plugins/line-numbers/prism-line-numbers.css",
+        name = "PrismJS Line Numbers CSS")
 // PrismJS toolbar plugin CSS (required by clipboard/copy-to-clipboard plugin)
 @NgStyleSheet(value = "node_modules/prismjs/plugins/toolbar/prism-toolbar.css", name = "PrismJS Toolbar CSS")
 
@@ -124,12 +125,12 @@ import jakarta.validation.constraints.NotNull;
 @NgBootImportReference(value = "ClipboardJS", reference = "clipboard", direct = true, assignToGlobal = true)
 
 // Angular bootstrap: provideMarkdown() with mermaid + clipboard config
-@NgBootImportProvider("provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: undefined } } })")
+@NgBootImportProvider(
+        "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: undefined } } })")
 @NgBootImportReference(value = "provideMarkdown", reference = "ngx-markdown")
 @NgBootImportReference(value = "MERMAID_OPTIONS", reference = "ngx-markdown")
 @NgBootImportReference(value = "CLIPBOARD_OPTIONS", reference = "ngx-markdown")
-public class MarkdownPageConfigurator implements IPageConfigurator<MarkdownPageConfigurator>
-{
+public class MarkdownPageConfigurator implements IPageConfigurator<MarkdownPageConfigurator> {
     /**
      * Whether the NGX Markdown plugin is enabled.
      */
@@ -138,21 +139,18 @@ public class MarkdownPageConfigurator implements IPageConfigurator<MarkdownPageC
     /**
      * Creates a new MarkdownPageConfigurator instance.
      */
-    public MarkdownPageConfigurator()
-    {
+    public MarkdownPageConfigurator() {
         // Nothing needed
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return enabled;
     }
 }

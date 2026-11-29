@@ -10,14 +10,26 @@ module com.jwebmp.plugins.markdown {
     requires transitive com.jwebmp.client;
     requires transitive com.jwebmp.core;
     requires transitive com.jwebmp.plugins.prism;
-
     requires static lombok;
 
-    provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.markdown.config.MarkdownPageConfigurator;
-    provides IGuiceScanModuleInclusions with MarkdownInclusionModule;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            com.jwebmp.plugins.markdown.config.MarkdownPageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            MarkdownInclusionModule;
 
-    opens com.jwebmp.plugins.markdown to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
-    opens com.jwebmp.plugins.markdown.config to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
-    opens com.jwebmp.plugins.markdown.implementations to tools.jackson.databind, com.google.guice, com.jwebmp.core, com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.markdown to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.markdown.config to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.markdown.implementations to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core,
+            com.jwebmp.core.angular;
 }
-

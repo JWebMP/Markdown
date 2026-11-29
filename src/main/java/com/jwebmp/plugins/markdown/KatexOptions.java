@@ -29,8 +29,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J>
-{
+public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J> {
     /**
      * Whether to render the math in display mode (block-level, centered).
      * Default is false (inline mode).
@@ -83,8 +82,7 @@ public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J>
     /**
      * Creates default KaTeX options.
      */
-    public KatexOptions()
-    {
+    public KatexOptions() {
         // Default constructor
     }
 
@@ -93,48 +91,40 @@ public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J>
      *
      * @return the Angular object literal expression
      */
-    public String toAngularExpression()
-    {
+    public String toAngularExpression() {
         StringBuilder sb = new StringBuilder("{");
         boolean first = true;
 
-        if (displayMode != null)
-        {
+        if (displayMode != null) {
             sb.append("displayMode: ").append(displayMode);
             first = false;
         }
-        if (throwOnError != null)
-        {
+        if (throwOnError != null) {
             if (!first) sb.append(", ");
             sb.append("throwOnError: ").append(throwOnError);
             first = false;
         }
-        if (errorColor != null)
-        {
+        if (errorColor != null) {
             if (!first) sb.append(", ");
             sb.append("errorColor: '").append(errorColor).append("'");
             first = false;
         }
-        if (maxSize != null)
-        {
+        if (maxSize != null) {
             if (!first) sb.append(", ");
             sb.append("maxSize: ").append(maxSize);
             first = false;
         }
-        if (maxExpand != null)
-        {
+        if (maxExpand != null) {
             if (!first) sb.append(", ");
             sb.append("maxExpand: ").append(maxExpand);
             first = false;
         }
-        if (trust != null)
-        {
+        if (trust != null) {
             if (!first) sb.append(", ");
             sb.append("trust: ").append(trust);
             first = false;
         }
-        if (strict != null)
-        {
+        if (strict != null) {
             if (!first) sb.append(", ");
             sb.append("strict: ").append(strict);
         }
@@ -143,4 +133,3 @@ public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J>
         return sb.toString();
     }
 }
-
