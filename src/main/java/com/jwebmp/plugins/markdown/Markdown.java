@@ -360,7 +360,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
                     addAttribute("[output]", "'" + output + "'");
                 }
                 if (filterOutput != null) {
-                    addAttribute("[filterOutput]", "'" + filterOutput + "'");
+                    addAttribute("[filterOutput]", "'" + escapeForAngularAttribute(filterOutput) + "'");
                 }
             }
 
