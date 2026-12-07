@@ -76,6 +76,31 @@ public class MarkdownTest {
     }
 
     @Test
+    void testSourceUrlEscapesApostrophe() {
+        Markdown<?> md = Markdown.fromSource("/assets/owner's-guide.md");
+
+        String html = renderMarkdown(md);
+
+        Matcher sourceBinding = Pattern.compile("\\s\\[src\\]=\"([^\"]*)\"").matcher(html);
+        assertTrue(sourceBinding.find(), html);
+        assertEquals("'/assets/owner\\'s-guide.md'", sourceBinding.group(1), html);
+        assertFalse(sourceBinding.find(), html);
+    }
+
+    @Test
+    void testClearedSourceOmitsSourceBinding() {
+        Markdown<?> md = Markdown.fromSource("/assets/owner's-guide.md");
+        md.setSrc(null);
+        md.setInline(true);
+
+        String html = renderMarkdown(md);
+
+        assertTrue(html.contains("[inline]=\"true\""), html);
+        assertFalse(html.contains("[src]"), html);
+        assertFalse(html.contains("[data]"), html);
+    }
+
+    @Test
     void testClearingDataDoesNotRestoreReplacedStaticMarkdown() {
         Markdown<?> md = new Markdown<>("# Original");
         md.setData("myMarkdownVar");
