@@ -11,7 +11,7 @@ import lombok.Setter;
  * Can be provided per-component via {@code [katexOptions]}.
  * </p>
  *
- * <h3>Usage:</h3>
+ * <h2>Usage</h2>
  * <pre>
  * KatexOptions opts = new KatexOptions();
  * opts.setDisplayMode(true);

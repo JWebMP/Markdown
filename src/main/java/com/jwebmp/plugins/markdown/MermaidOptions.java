@@ -12,7 +12,7 @@ import lombok.Setter;
  * or per-component via {@code [mermaidOptions]}.
  * </p>
  *
- * <h3>Usage:</h3>
+ * <h2>Usage</h2>
  * <pre>
  * MermaidOptions opts = new MermaidOptions();
  * opts.setDarkMode(true);
