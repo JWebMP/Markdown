@@ -2,7 +2,11 @@ name: JWebMP Markdown
 on:
   workflow_dispatch:
   push:
-
+    branches:
+      - '**'
+      - '!symphony/**'
+    tags:
+      - '**'
 
 permissions:
   contents: write
