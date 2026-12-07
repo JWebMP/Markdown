@@ -319,7 +319,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
                 addAttribute("[data]", data);
             }
             if (src != null) {
-                addAttribute("[src]", "'" + src + "'");
+                addAttribute("[src]", "'" + escapeForAngularAttribute(src) + "'");
             }
             if (inline != null && inline) {
                 addAttribute("[inline]", "true");
