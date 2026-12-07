@@ -234,6 +234,38 @@ public class MarkdownTest {
     }
 
     @Test
+    void testMermaidFontFamilyEscapesCssQuotes() {
+        Markdown<?> md = Markdown.fromData("markdownVar");
+        md.setMermaid(true);
+        MermaidOptions<?> opts = new MermaidOptions<>();
+        opts.setFontFamily("'Fira Code', monospace");
+        md.setMermaidOptions(opts);
+
+        String html = renderMarkdown(md);
+
+        Matcher binding = Pattern.compile("\\s\\[mermaidOptions\\]=\"([^\"]*)\"").matcher(html);
+        assertTrue(binding.find(), html);
+        assertEquals("{fontFamily: '\\'Fira Code\\', monospace'}", binding.group(1), html);
+        assertFalse(binding.find(), html);
+    }
+
+    @Test
+    void testMermaidFontFamilyOmittedWhenUnset() {
+        Markdown<?> md = Markdown.fromData("markdownVar");
+        md.setMermaid(true);
+        MermaidOptions<?> opts = new MermaidOptions<>();
+        opts.setStartOnLoad(false);
+        md.setMermaidOptions(opts);
+
+        String html = renderMarkdown(md);
+
+        Matcher binding = Pattern.compile("\\s\\[mermaidOptions\\]=\"([^\"]*)\"").matcher(html);
+        assertTrue(binding.find(), html);
+        assertEquals("{startOnLoad: false}", binding.group(1), html);
+        assertFalse(binding.find(), html);
+    }
+
+    @Test
     void testClipboard() {
         Markdown<?> md = Markdown.fromSource("/assets/code.md");
         md.setClipboard(true);
