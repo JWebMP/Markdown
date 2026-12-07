@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *   <li>Inline markdown parsing</li>
  * </ul>
  *
- * <h3>Usage Examples:</h3>
+ * <h2>Usage Examples</h2>
  * <pre>
  * // Static markdown
  * Markdown md = new Markdown("# Hello World\nThis is **bold** text.");

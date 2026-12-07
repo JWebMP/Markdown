@@ -11,7 +11,7 @@ import lombok.Setter;
  * the output/response from the commands.
  * </p>
  *
- * <h3>Usage:</h3>
+ * <h2>Usage</h2>
  * <pre>
  * Markdown md = Markdown.fromSource("/assets/commands.md");
  * md.setCommandLine(true);
