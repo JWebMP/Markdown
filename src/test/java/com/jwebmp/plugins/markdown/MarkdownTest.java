@@ -2,6 +2,7 @@ package com.jwebmp.plugins.markdown;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -136,6 +137,32 @@ public class MarkdownTest {
         assertEquals("chris", md.getUser());
         assertEquals("remotehost", md.getHost());
         assertEquals("2, 4-8", md.getOutput());
+    }
+
+    @Test
+    void testCommandLineUsernameEscapesApostrophe() {
+        Markdown<?> md = new Markdown<>();
+        md.setCommandLine(true);
+        md.setUser("O'Neil");
+
+        String html = renderMarkdown(md);
+
+        Matcher userBinding = Pattern.compile("\\s\\[user\\]=\"([^\"]*)\"").matcher(html);
+        assertTrue(userBinding.find(), html);
+        assertEquals("'O\\'Neil'", userBinding.group(1), html);
+        assertFalse(userBinding.find(), html);
+    }
+
+    @Test
+    void testCommandLineUsernameOmittedWhenDisabled() {
+        Markdown<?> md = new Markdown<>();
+        md.setCommandLine(false);
+        md.setUser("O'Neil");
+
+        String html = renderMarkdown(md);
+
+        assertFalse(Pattern.compile("\\scommandLine(?=[\\s=>/])", Pattern.CASE_INSENSITIVE).matcher(html).find(), html);
+        assertFalse(html.contains("[user]"), html);
     }
 
     @Test

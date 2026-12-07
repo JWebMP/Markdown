@@ -348,7 +348,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
             if (commandLine != null && commandLine) {
                 addAttribute("commandLine", "");
                 if (user != null) {
-                    addAttribute("[user]", "'" + user + "'");
+                    addAttribute("[user]", "'" + escapeForAngularAttribute(user) + "'");
                 }
                 if (host != null) {
                     addAttribute("[host]", "'" + host + "'");
