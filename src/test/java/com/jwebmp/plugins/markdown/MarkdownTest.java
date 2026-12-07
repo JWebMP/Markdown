@@ -201,6 +201,31 @@ public class MarkdownTest {
     }
 
     @Test
+    void testCommandLineFilterOutputEscapesApostrophe() {
+        Markdown<?> md = new Markdown<>();
+        md.setCommandLine(true);
+        md.setFilterOutput("tool's output:");
+
+        String html = renderMarkdown(md);
+
+        Matcher filterBinding = Pattern.compile("\\s\\[filterOutput\\]=\"([^\"]*)\"").matcher(html);
+        assertTrue(filterBinding.find(), html);
+        assertEquals("'tool\\'s output:'", filterBinding.group(1), html);
+        assertFalse(filterBinding.find(), html);
+    }
+
+    @Test
+    void testCommandLineFilterOutputOmittedWhenUnset() {
+        Markdown<?> md = new Markdown<>();
+        md.setCommandLine(true);
+
+        String html = renderMarkdown(md);
+
+        assertTrue(Pattern.compile("\\scommandLine(?=[\\s=>/])", Pattern.CASE_INSENSITIVE).matcher(html).find(), html);
+        assertFalse(html.contains("[filterOutput]"), html);
+    }
+
+    @Test
     void testEmoji() {
         Markdown<?> md = new Markdown<>("I :heart: ngx-markdown");
         md.setEmoji(true);
