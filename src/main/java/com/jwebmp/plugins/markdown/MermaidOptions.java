@@ -97,7 +97,7 @@ public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<
         }
         if (fontFamily != null) {
             if (!first) sb.append(", ");
-            sb.append("fontFamily: '").append(fontFamily).append("'");
+            sb.append("fontFamily: '").append(fontFamily.replace("\\", "\\\\").replace("'", "\\'")).append("'");
             first = false;
         }
         if (startOnLoad != null) {
