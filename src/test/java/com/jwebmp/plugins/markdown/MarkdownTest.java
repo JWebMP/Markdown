@@ -2,6 +2,8 @@ package com.jwebmp.plugins.markdown;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.regex.Pattern;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -34,6 +36,62 @@ public class MarkdownTest {
         assertEquals("myMarkdownVar", md.getData());
         assertNull(md.getSrc());
         assertNull(md.getMarkdownContent());
+    }
+
+    @Test
+    void testDataReplacesSourceUrlBeforeRender() {
+        Markdown<?> md = Markdown.fromSource("/assets/readme.md");
+        md.setData("myMarkdownVar");
+
+        String html = renderMarkdown(md);
+
+        assertTrue(html.contains("[data]=\"myMarkdownVar\""), html);
+        assertEquals(1L, Pattern.compile("\\[data\\]").matcher(html).results().count(), html);
+        assertFalse(html.contains("[src]"), html);
+    }
+
+    @Test
+    void testStaticMarkdownReplacesDataBeforeRender() {
+        Markdown<?> md = Markdown.fromData("myMarkdownVar");
+        md.setMarkdownContent("# Replacement");
+        md.setSrc(null);
+
+        String html = renderMarkdown(md);
+
+        assertTrue(Pattern.compile("\\[data\\]=\"mdContent_\\d+\"").matcher(html).find(), html);
+        assertFalse(html.contains("myMarkdownVar"), html);
+        assertFalse(html.contains("[src]"), html);
+    }
+
+    @Test
+    void testSourceUrlReplacesDataBeforeRender() {
+        Markdown<?> md = Markdown.fromData("myMarkdownVar");
+        md.setSrc("/assets/readme.md");
+
+        String html = renderMarkdown(md);
+
+        assertTrue(html.contains("[src]=\"'/assets/readme.md'\""), html);
+        assertFalse(html.contains("[data]"), html);
+    }
+
+    @Test
+    void testClearingDataDoesNotRestoreReplacedStaticMarkdown() {
+        Markdown<?> md = new Markdown<>("# Original");
+        md.setData("myMarkdownVar");
+        md.setData(null);
+
+        String html = renderMarkdown(md);
+
+        assertFalse(html.contains("[data]"), html);
+        assertFalse(html.contains("[src]"), html);
+    }
+
+    private static String renderMarkdown(Markdown<?> md) {
+        // Run the component initialization normally performed before rendering a page.
+        md.init();
+        String html = md.toString(true);
+        assertTrue(html.contains("<markdown"), html);
+        return html;
     }
 
     @Test

@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <p>
  * Renders a {@code <markdown>} Angular component that supports:
  * <ul>
- *   <li>Static markdown content via transclusion</li>
+ *   <li>Static markdown content via a generated TypeScript field</li>
  *   <li>Variable-bound markdown via {@code [data]} binding</li>
  *   <li>Remote markdown files via {@code [src]} binding</li>
  *   <li>PrismJS syntax highlighting with {@code lineNumbers}, {@code lineHighlight}, and {@code commandLine} plugins</li>
@@ -78,7 +78,7 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
     // ── Content sources ──
 
     /**
-     * Static markdown content (rendered via transclusion inside the tag).
+     * Static markdown content bound to a generated TypeScript field.
      */
     private String markdownContent;
 
@@ -210,13 +210,64 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
     }
 
     /**
-     * Creates a markdown component with static content rendered via transclusion.
+     * Creates a markdown component with static content bound to a generated TypeScript field.
      *
      * @param markdownContent the raw markdown text
      */
     public Markdown(@NotNull String markdownContent) {
         this();
         this.markdownContent = markdownContent;
+    }
+
+    /**
+     * Sets the static markdown for the first render. A non-null value replaces any configured
+     * data expression or source URL. A null value clears only the static markdown.
+     *
+     * @param markdownContent the raw markdown text or null to clear it
+     * @return this component
+     */
+    @SuppressWarnings("unchecked")
+    public J setMarkdownContent(String markdownContent) {
+        this.markdownContent = markdownContent;
+        if (markdownContent != null) {
+            data = null;
+            src = null;
+        }
+        return (J) this;
+    }
+
+    /**
+     * Sets the Angular data expression for the first render. A non-null value replaces any configured
+     * static markdown or source URL. A null value clears only the data expression.
+     *
+     * @param data the Angular expression for the data binding or null to clear it
+     * @return this component
+     */
+    @SuppressWarnings("unchecked")
+    public J setData(String data) {
+        this.data = data;
+        if (data != null) {
+            markdownContent = null;
+            src = null;
+        }
+        return (J) this;
+    }
+
+    /**
+     * Sets the source URL for the first render. A non-null value replaces any configured
+     * static markdown or data expression. A null value clears only the source URL.
+     *
+     * @param src the URL path to the markdown file or null to clear it
+     * @return this component
+     */
+    @SuppressWarnings("unchecked")
+    public J setSrc(String src) {
+        this.src = src;
+        if (src != null) {
+            markdownContent = null;
+            data = null;
+        }
+        return (J) this;
     }
 
     /**
