@@ -1,0 +1,16 @@
+JWebMP markdown
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  clipboard - MIT - https://clipboardjs.com
+  emoji-toolkit - MIT - https://www.joypixels.com
+  katex - MIT - https://katex.org
+  marked - MIT - https://marked.js.org
+  mermaid - MIT - https://github.com/mermaid-js/mermaid#readme
+  ngx-markdown - MIT - https://github.com/jfcere/ngx-markdown
+  prismjs - MIT - https://github.com/PrismJS/prism#readme
