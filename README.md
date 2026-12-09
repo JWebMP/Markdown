@@ -184,6 +184,7 @@ Automatically managed by the page configurator:
 | `prismjs` | `^1.30.0` | Syntax highlighting |
 | `mermaid` | `^11.0.0` | Diagrams & charts |
 | `katex` | `^0.16.0` | Math rendering |
+| `marked-katex-extension` | `^5.0.0` | Lets ngx-markdown render `katex` content (required whenever `setKatex(true)` is used) |
 | `emoji-toolkit` | `^10.0.0` | Emoji support |
 | `clipboard` | `^2.0.11` | Copy-to-clipboard |
 

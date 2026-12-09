@@ -43,7 +43,7 @@ class MarkdownPageConfiguratorTest {
     void contributesTheNpmLibrariesNgxMarkdownNeeds() {
         Map<String, String> deps = dependencies();
         assertEquals(
-                java.util.Set.of("ngx-markdown", "marked", "prismjs", "mermaid", "katex", "emoji-toolkit",
+                java.util.Set.of("ngx-markdown", "marked", "prismjs", "mermaid", "katex", "marked-katex-extension", "emoji-toolkit",
                         "clipboard"),
                 deps.keySet());
         assertEquals("^22.1.1", deps.get("ngx-markdown"));
@@ -67,6 +67,7 @@ class MarkdownPageConfiguratorTest {
         assertTrue(major(deps.get("mermaid")) < 12);
 
         assertTrue(deps.get("katex").contains("<0.19.0"), "katex must keep the upper bound " + deps.get("katex"));
+        assertEquals("^5.0.0", deps.get("marked-katex-extension"), "ngx-markdown 22 peer range, needed by <markdown katex>");
         assertTrue(major(deps.get("emoji-toolkit")) < 12, deps.get("emoji-toolkit"));
         assertTrue(deps.get("prismjs").contains("1.30"), deps.get("prismjs"));
         assertTrue(deps.get("clipboard").contains("2.0.11"), deps.get("clipboard"));

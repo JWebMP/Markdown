@@ -111,6 +111,8 @@ import jakarta.validation.constraints.NotNull;
 
 // Math rendering: keep within ngx-markdown 22's KaTeX peer range.
 @TsDependency(value = "katex", version = ">=0.16.0 <0.19.0")
+// ngx-markdown loads this with a dynamic import when a <markdown katex> renders and throws without it
+@TsDependency(value = "marked-katex-extension", version = "^5.0.0")
 @TsDevDependency(value = "@types/katex", version = "^0.16.0")
 @NgScript(value = "node_modules/katex/dist/katex.min.js", name = "KaTeX")
 @NgStyleSheet(value = "node_modules/katex/dist/katex.min.css", name = "KaTeX CSS")
