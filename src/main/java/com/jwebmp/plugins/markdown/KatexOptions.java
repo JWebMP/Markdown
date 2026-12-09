@@ -2,8 +2,6 @@ package com.jwebmp.plugins.markdown;
 
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import lombok.Getter;
-import lombok.Setter;
-
 /**
  * Configuration options for the KaTeX math rendering plugin within ngx-markdown.
  * <p>
@@ -28,7 +26,6 @@ import lombok.Setter;
  * @see <a href="https://katex.org/docs/autorender.html">KaTeX Auto-Render Options</a>
  */
 @Getter
-@Setter
 public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J> {
     /**
      * Whether to render the math in display mode (block-level, centered).
@@ -131,5 +128,113 @@ public class KatexOptions<J extends KatexOptions<J>> extends JavaScriptPart<J> {
 
         sb.append("}");
         return sb.toString();
+    }
+
+    /**
+     * Sets the displayMode property: whether to render the math in display mode (block-level, centered). Default is false (inline mode).
+     *
+     * @param displayMode the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setDisplayMode(Boolean displayMode) {
+        this.displayMode = displayMode;
+        return (J) this;
+    }
+
+    /**
+     * Sets the throwOnError property: whether to throw a {@code ParseError} when KaTeX encounters an unsupported command. Default is true.
+     *
+     * @param throwOnError the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setThrowOnError(Boolean throwOnError) {
+        this.throwOnError = throwOnError;
+        return (J) this;
+    }
+
+    /**
+     * Sets the errorColor property: color used for invalid LaTeX in the rendered output when throwOnError is false. Default is "#cc0000".
+     *
+     * @param errorColor the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setErrorColor(String errorColor) {
+        this.errorColor = errorColor;
+        return (J) this;
+    }
+
+    /**
+     * Sets the output property: whether to produce MathML output alongside HTML. Default is true.
+     *
+     * @param output the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setOutput(Boolean output) {
+        this.output = output;
+        return (J) this;
+    }
+
+    /**
+     * Sets the globalGroup property: whether to place KaTeX code in the global group.
+     *
+     * @param globalGroup the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setGlobalGroup(Boolean globalGroup) {
+        this.globalGroup = globalGroup;
+        return (J) this;
+    }
+
+    /**
+     * Sets the maxSize property: max size for user-specified sizes. -1 disables the limit.
+     *
+     * @param maxSize the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setMaxSize(Integer maxSize) {
+        this.maxSize = maxSize;
+        return (J) this;
+    }
+
+    /**
+     * Sets the maxExpand property: max number of macro expansions. Default is 1000.
+     *
+     * @param maxExpand the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setMaxExpand(Integer maxExpand) {
+        this.maxExpand = maxExpand;
+        return (J) this;
+    }
+
+    /**
+     * Sets the trust property: whether to allow certain commands that could enable XSS attacks.
+     *
+     * @param trust the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setTrust(Boolean trust) {
+        this.trust = trust;
+        return (J) this;
+    }
+
+    /**
+     * Sets the strict property: whether to use strict mode. Warns about non-standard LaTeX features.
+     *
+     * @param strict the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setStrict(Boolean strict) {
+        this.strict = strict;
+        return (J) this;
     }
 }

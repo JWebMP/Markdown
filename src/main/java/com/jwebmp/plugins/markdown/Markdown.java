@@ -8,8 +8,6 @@ import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.plugins.ComponentInformation;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
-import lombok.Setter;
-
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -64,7 +62,6 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see com.jwebmp.plugins.markdown.config.MarkdownPageConfigurator
  */
 @Getter
-@Setter
 @ComponentInformation(
         name = "NGX Markdown",
         description =
@@ -433,5 +430,233 @@ public class Markdown<J extends Markdown<J>> extends DivSimple<J> implements INg
             return "";
         }
         return input.replace("\\", "\\\\").replace("'", "\\'");
+    }
+
+    /**
+     * Sets the inline property: whether to parse as inline markdown, omitting top-level paragraph wrapping.
+     *
+     * @param inline the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setInline(Boolean inline) {
+        this.inline = inline;
+        return (J) this;
+    }
+
+    /**
+     * Sets the lineNumbers property: whether to show line numbers in code blocks.
+     *
+     * @param lineNumbers the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLineNumbers(Boolean lineNumbers) {
+        this.lineNumbers = lineNumbers;
+        return (J) this;
+    }
+
+    /**
+     * Sets the start property: starting line offset for line number display.
+     *
+     * @param start the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setStart(Integer start) {
+        this.start = start;
+        return (J) this;
+    }
+
+    /**
+     * Sets the lineHighlight property: whether to enable line highlighting.
+     *
+     * @param lineHighlight the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLineHighlight(Boolean lineHighlight) {
+        this.lineHighlight = lineHighlight;
+        return (J) this;
+    }
+
+    /**
+     * Sets the line property: lines to highlight. Format: {@code "6, 10-16"}.
+     *
+     * @param line the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLine(String line) {
+        this.line = line;
+        return (J) this;
+    }
+
+    /**
+     * Sets the lineOffset property: line offset for line highlighting.
+     *
+     * @param lineOffset the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLineOffset(Integer lineOffset) {
+        this.lineOffset = lineOffset;
+        return (J) this;
+    }
+
+    /**
+     * Sets the commandLine property: whether to enable the command line plugin.
+     *
+     * @param commandLine the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setCommandLine(Boolean commandLine) {
+        this.commandLine = commandLine;
+        return (J) this;
+    }
+
+    /**
+     * Sets the user property: user name for the command line prompt.
+     *
+     * @param user the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setUser(String user) {
+        this.user = user;
+        return (J) this;
+    }
+
+    /**
+     * Sets the host property: host name for the command line prompt.
+     *
+     * @param host the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setHost(String host) {
+        this.host = host;
+        return (J) this;
+    }
+
+    /**
+     * Sets the prompt property: custom prompt string (e.g., {@code "PS C:\Users\Chris>"}).
+     *
+     * @param prompt the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setPrompt(String prompt) {
+        this.prompt = prompt;
+        return (J) this;
+    }
+
+    /**
+     * Sets the output property: output lines specification (e.g., {@code "2, 4-8"}).
+     *
+     * @param output the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setOutput(String output) {
+        this.output = output;
+        return (J) this;
+    }
+
+    /**
+     * Sets the filterOutput property: prefix to filter and mark as output (e.g., {@code "(out)"}).
+     *
+     * @param filterOutput the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setFilterOutput(String filterOutput) {
+        this.filterOutput = filterOutput;
+        return (J) this;
+    }
+
+    /**
+     * Sets the emoji property: whether to enable emoji shortname conversion.
+     *
+     * @param emoji the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setEmoji(Boolean emoji) {
+        this.emoji = emoji;
+        return (J) this;
+    }
+
+    /**
+     * Sets the katex property: whether to enable KaTeX math rendering.
+     *
+     * @param katex the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setKatex(Boolean katex) {
+        this.katex = katex;
+        return (J) this;
+    }
+
+    /**
+     * Sets the katexOptions property: kaTeX rendering options.
+     *
+     * @param katexOptions the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setKatexOptions(KatexOptions<?> katexOptions) {
+        this.katexOptions = katexOptions;
+        return (J) this;
+    }
+
+    /**
+     * Sets the mermaid property: whether to enable Mermaid diagram rendering.
+     *
+     * @param mermaid the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setMermaid(Boolean mermaid) {
+        this.mermaid = mermaid;
+        return (J) this;
+    }
+
+    /**
+     * Sets the mermaidOptions property: mermaid configuration options.
+     *
+     * @param mermaidOptions the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setMermaidOptions(MermaidOptions<?> mermaidOptions) {
+        this.mermaidOptions = mermaidOptions;
+        return (J) this;
+    }
+
+    /**
+     * Sets the clipboard property: whether to enable clipboard copy-to-clipboard for code blocks.
+     *
+     * @param clipboard the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setClipboard(Boolean clipboard) {
+        this.clipboard = clipboard;
+        return (J) this;
+    }
+
+    /**
+     * Sets the disableSanitizer property: whether to disable Angular's DomSanitizer for this component.
+     *
+     * @param disableSanitizer the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setDisableSanitizer(Boolean disableSanitizer) {
+        this.disableSanitizer = disableSanitizer;
+        return (J) this;
     }
 }

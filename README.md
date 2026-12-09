@@ -9,7 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
 
 <!-- Tech icons row -->
-![Marked](https://img.shields.io/badge/Marked-17-000000)
+![Marked](https://img.shields.io/badge/Marked-18-000000)
 ![PrismJS](https://img.shields.io/badge/PrismJS-1.30-5C2D91)
 ![Mermaid](https://img.shields.io/badge/Mermaid-11-FF3670)
 ![KaTeX](https://img.shields.io/badge/KaTeX-0.16-6B9F35)

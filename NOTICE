@@ -8,9 +8,13 @@ downloaded by the application build and are not redistributed in this artifact; 
 under its own licence.
 
   clipboard - MIT - https://clipboardjs.com
-  emoji-toolkit - MIT - https://www.joypixels.com
+  emoji-toolkit - MIT (code only) - https://www.joypixels.com
   katex - MIT - https://katex.org
   marked - MIT - https://marked.js.org
   mermaid - MIT - https://github.com/mermaid-js/mermaid#readme
   ngx-markdown - MIT - https://github.com/jfcere/ngx-markdown
   prismjs - MIT - https://github.com/PrismJS/prism#readme
+
+Note on emoji-toolkit: only its JavaScript is MIT. The JoyPixels emoji artwork it can load is covered by
+the separate JoyPixels free licence (https://app.joypixels.com/terms/free); a commercial JoyPixels licence
+may be required for use beyond that licence. This plugin does not redistribute the artwork.

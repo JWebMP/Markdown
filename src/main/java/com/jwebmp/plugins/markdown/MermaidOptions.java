@@ -2,8 +2,6 @@ package com.jwebmp.plugins.markdown;
 
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import lombok.Getter;
-import lombok.Setter;
-
 /**
  * Configuration options for the Mermaid diagramming plugin within ngx-markdown.
  * <p>
@@ -28,7 +26,6 @@ import lombok.Setter;
  * @see <a href="https://mermaid.js.org/config/schema-docs/config.html">Mermaid Configuration</a>
  */
 @Getter
-@Setter
 public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<J> {
     /**
      * Whether to use dark mode for diagrams.
@@ -112,5 +109,89 @@ public class MermaidOptions<J extends MermaidOptions<J>> extends JavaScriptPart<
 
         sb.append("}");
         return sb.toString();
+    }
+
+    /**
+     * Sets the darkMode property: whether to use dark mode for diagrams.
+     *
+     * @param darkMode the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setDarkMode(Boolean darkMode) {
+        this.darkMode = darkMode;
+        return (J) this;
+    }
+
+    /**
+     * Sets the theme property: the Mermaid theme to use (e.g., "default", "dark", "forest", "neutral").
+     *
+     * @param theme the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setTheme(String theme) {
+        this.theme = theme;
+        return (J) this;
+    }
+
+    /**
+     * Sets the look property: the visual look of diagrams (e.g., "classic", "handDrawn").
+     *
+     * @param look the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLook(String look) {
+        this.look = look;
+        return (J) this;
+    }
+
+    /**
+     * Sets the fontFamily property: the font family for Mermaid text.
+     *
+     * @param fontFamily the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setFontFamily(String fontFamily) {
+        this.fontFamily = fontFamily;
+        return (J) this;
+    }
+
+    /**
+     * Sets the startOnLoad property: whether to start Mermaid on page load.
+     *
+     * @param startOnLoad the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setStartOnLoad(Boolean startOnLoad) {
+        this.startOnLoad = startOnLoad;
+        return (J) this;
+    }
+
+    /**
+     * Sets the securityLevel property: whether to enable secure mode.
+     *
+     * @param securityLevel the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setSecurityLevel(Boolean securityLevel) {
+        this.securityLevel = securityLevel;
+        return (J) this;
+    }
+
+    /**
+     * Sets the logLevel property: the log level for Mermaid (1-5, where 1 is debug and 5 is fatal).
+     *
+     * @param logLevel the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setLogLevel(Integer logLevel) {
+        this.logLevel = logLevel;
+        return (J) this;
     }
 }

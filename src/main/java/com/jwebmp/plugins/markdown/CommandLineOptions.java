@@ -2,8 +2,6 @@ package com.jwebmp.plugins.markdown;
 
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import lombok.Getter;
-import lombok.Setter;
-
 /**
  * Configuration options for the PrismJS command line plugin within ngx-markdown.
  * <p>
@@ -29,7 +27,6 @@ import lombok.Setter;
  * @param <J> self-referencing generic type for fluent API
  */
 @Getter
-@Setter
 public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScriptPart<J> {
     /**
      * The user name displayed in the command prompt.
@@ -90,5 +87,65 @@ public class CommandLineOptions<J extends CommandLineOptions<J>> extends JavaScr
         CommandLineOptions<?> opts = new CommandLineOptions<>();
         opts.setPrompt(prompt);
         return opts;
+    }
+
+    /**
+     * Sets the user property: the user name displayed in the command prompt. Results in {@code $} for regular users and {@code #} for root.
+     *
+     * @param user the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setUser(String user) {
+        this.user = user;
+        return (J) this;
+    }
+
+    /**
+     * Sets the host property: the host name displayed in the command prompt.
+     *
+     * @param host the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setHost(String host) {
+        this.host = host;
+        return (J) this;
+    }
+
+    /**
+     * Sets the prompt property: the full prompt string for non-Unix prompts (e.g., {@code "PS C:\Users\Chris>"}).
+     *
+     * @param prompt the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setPrompt(String prompt) {
+        this.prompt = prompt;
+        return (J) this;
+    }
+
+    /**
+     * Sets the output property: the lines to present as output (no prompt, no highlighting). Format: {@code "2, 4-8"} — single numbers, ranges, or comma-separated.
+     *
+     * @param output the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setOutput(String output) {
+        this.output = output;
+        return (J) this;
+    }
+
+    /**
+     * Sets the filterOutput property: A prefix to automatically detect output lines. Lines beginning with this prefix are treated as output and the prefix is removed.
+     *
+     * @param filterOutput the new value
+     * @return this component for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setFilterOutput(String filterOutput) {
+        this.filterOutput = filterOutput;
+        return (J) this;
     }
 }

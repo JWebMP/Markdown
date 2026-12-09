@@ -39,12 +39,12 @@ import jakarta.validation.constraints.NotNull;
         pluginDescription = "Angular markdown component/directive/pipe with Prism.js syntax highlighting, "
                 + "Mermaid diagrams, KaTeX math rendering, emoji support, and clipboard copy. "
                 + "Built on the ngx-markdown library by jfcere.",
-        pluginVersion = "19.0.0",
+        pluginVersion = "22.1.1",
         pluginCategories = "markdown, syntax highlighting, diagrams, mermaid, katex, emoji",
         pluginSubtitle = "Full-featured Markdown rendering for Angular with syntax highlighting, "
                 + "diagrams, math expressions, and emoji — integrated into JWebMP.",
-        pluginGitUrl = "https://github.com/JWebMP/Plugins/Markdown",
-        pluginWikiUrl = "https://github.com/JWebMP/Plugins/Markdown/wiki",
+        pluginGitUrl = "https://github.com/JWebMP/Markdown",
+        pluginWikiUrl = "https://github.com/JWebMP/Markdown/wiki",
         pluginOriginalHomepage = "https://github.com/jfcere/ngx-markdown",
         pluginDownloadUrl = "https://mvnrepository.com/artifact/com.jwebmp.plugins/ngx-markdown",
         pluginIconUrl = "",
@@ -56,12 +56,12 @@ import jakarta.validation.constraints.NotNull;
         pluginStatus = PluginStatus.DevelopmentStarted)
 
 // Core dependencies
-// NOTE: ngx-markdown 21.x declares a peer dependency of marked@^17.0.0. Using an open
-// ">=18.0.0" range here resolves to marked 18.x and breaks `npm install` with ERESOLVE,
-// which in turn leaves dist/ empty and produces an empty nginx image. Keep marked pinned
-// to the major that ngx-markdown actually supports.
+// NOTE: ngx-markdown 22.1.x declares peer dependencies marked@^17.0.0 || ^18.0.0, katex@>=0.16.0 <0.19.0,
+// mermaid@>=10.6.0 <12.0.0 and emoji-toolkit@>=8.0.0 <12.0.0. An out-of-range version (for example mermaid 12 or
+// katex 0.19) breaks `npm install` with ERESOLVE, which in turn leaves dist/ empty and produces an empty nginx
+// image. Keep every library inside the range that ngx-markdown actually supports.
 @TsDependency(value = "ngx-markdown", version = "^22.1.1")
-@TsDependency(value = "marked", version = "^17.0.0")
+@TsDependency(value = "marked", version = "^18.0.0")
 
 // Syntax highlighting (PrismJS) — ngx-markdown uses prismjs directly for highlighting
 // The prism plugin also declares this dependency; npm deduplicates to a single version
@@ -116,7 +116,7 @@ import jakarta.validation.constraints.NotNull;
 @NgStyleSheet(value = "node_modules/katex/dist/katex.min.css", name = "KaTeX CSS")
 
 // Emoji support
-@TsDependency(value = "emoji-toolkit", version = "^10.0.0")
+@TsDependency(value = "emoji-toolkit", version = "^11.0.0")
 @NgScript(value = "node_modules/emoji-toolkit/lib/js/joypixels.min.js", name = "Emoji Toolkit")
 
 // Clipboard support
