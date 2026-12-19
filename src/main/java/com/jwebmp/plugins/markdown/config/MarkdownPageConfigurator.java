@@ -105,9 +105,9 @@ import jakarta.validation.constraints.NotNull;
 @NgBootImportReference(value = "", reference = "prismjs/plugins/line-numbers/prism-line-numbers", sideEffect = true)
 @NgBootImportReference(value = "", reference = "prismjs/plugins/toolbar/prism-toolbar", sideEffect = true)
 
-// Diagrams — mermaid must be imported so ngx-markdown can discover it at runtime
+// Supply the standalone global so a missing lazy parser chunk cannot produce a syntax error.
 @TsDependency(value = "mermaid", version = "11.14.0", overrides = true)
-@NgBootImportReference(value = "mermaid", reference = "mermaid", direct = true, assignToGlobal = true)
+@NgScript(value = "node_modules/mermaid/dist/mermaid.min.js", name = "Mermaid")
 
 // Math rendering: keep within ngx-markdown 22's KaTeX peer range.
 @TsDependency(value = "katex", version = ">=0.16.0 <0.19.0")

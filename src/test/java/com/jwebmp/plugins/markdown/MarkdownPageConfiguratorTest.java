@@ -93,6 +93,7 @@ class MarkdownPageConfiguratorTest {
         assertTrue(styles.contains("node_modules/prismjs/plugins/line-numbers/prism-line-numbers.css"));
         assertTrue(scripts.contains("node_modules/katex/dist/katex.min.js"), scripts.toString());
         assertTrue(scripts.contains("node_modules/emoji-toolkit/lib/js/joypixels.min.js"));
+        assertTrue(scripts.contains("node_modules/mermaid/dist/mermaid.min.js"));
         assertTrue(scripts.contains("node_modules/clipboard/dist/clipboard.min.js"));
         for (String asset : styles) {
             assertTrue(asset.startsWith("node_modules/"), asset);
